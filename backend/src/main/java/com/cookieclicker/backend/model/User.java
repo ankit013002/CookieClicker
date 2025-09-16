@@ -1,17 +1,27 @@
 package com.cookieclicker.backend.model;
 
+import jakarta.persistence.*;
+
 import java.util.List;
 import java.util.Objects;
 
+@Entity
+@Table(name = "users")
 public class User {
+    @Id
     private Integer id;
     private String name;
     private String email;
     private String password;
     private Integer score;
-    private List<String> helpers;
 
-    public User(Integer id, String name, String email, String password, Integer score, List<String> helpers) {
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Helper> helpers;
+
+    public User() {
+    }
+
+    public User(Integer id, String name, String email, String password, Integer score, List<Helper> helpers) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -60,11 +70,11 @@ public class User {
         this.score = score;
     }
 
-    public List<String> getHelpers() {
+    public List<Helper> getHelpers() {
         return helpers;
     }
 
-    public void setHelpers(List<String> helpers) {
+    public void setHelpers(List<Helper> helpers) {
         this.helpers = helpers;
     }
 
