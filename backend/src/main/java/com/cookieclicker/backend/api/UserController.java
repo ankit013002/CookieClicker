@@ -1,52 +1,31 @@
 package com.cookieclicker.backend.api;
 
 import com.cookieclicker.backend.model.Helper;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.cookieclicker.backend.service.UserService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import com.cookieclicker.backend.model.User;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("api/v1/users")
 public class UserController {
 
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
     @GetMapping
     public List<User> getUsers() {
-        return List.of(
-                new User(1, "Alice", "alice@example.com", "password123", 150,
-                        List.of(
-                                new Helper(null, "Grandma", 1, null),
-                                new Helper(null, "Oven", 1, null)
-                        )
-                ),
-                new User(2, "Bob", "bob@example.com", "securePass", 300,
-                        List.of(
-                                new Helper(null, "Cursor", 2, null),
-                                new Helper(null, "Farm", 1, null),
-                                new Helper(null, "Factory", 1, null)
-                        )
-                ),
-                new User(3, "Charlie", "charlie@example.com", "charlie123", 75,
-                        List.of(
-                                new Helper(null, "Cursor", 1, null)
-                        )
-                ),
-                new User(4, "Diana", "diana@example.com", "diana!pass", 500,
-                        List.of(
-                                new Helper(null, "Mine", 1, null),
-                                new Helper(null, "Shipment", 1, null),
-                                new Helper(null, "Alchemy Lab", 1, null)
-                        )
-                ),
-                new User(5, "Eve", "eve@example.com", "evepass321", 1000,
-                        List.of(
-                                new Helper(null, "Portal", 1, null),
-                                new Helper(null, "Time Machine", 1, null),
-                                new Helper(null, "Antimatter Condenser", 1, null)
-                        )
-                )
-        );
+        return userService.getAllUsers();
+    }
+
+    @PostMapping("/addUser")
+    public ResponseEntity<Map<String, String>> insertUser(@RequestBody User user) {
+        return userService.addUser(user);
     }
 }
